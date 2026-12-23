@@ -1,0 +1,26 @@
+"""
+make.fun bounty entry: phone's funniest excuse for dying at 1% battery.
+"""
+import os
+
+ENTRY_TEXT = "I begged that app for one more notification and it left me on read at 1%, so technically this is a murder."
+
+MAX_LEN = 140
+
+def get_entry_text():
+    assert len(ENTRY_TEXT) <= MAX_LEN, f"Entry text exceeds {MAX_LEN} chars: {len(ENTRY_TEXT)}"
+    return ENTRY_TEXT
+
+def write_entry(path="/output/entry.txt"):
+    text = get_entry_text()
+    out_dir = os.path.dirname(path)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+    os.chmod(path, 0o644)
+    return path
+
+if __name__ == "__main__":
+    p = write_entry()
+    print(f"Wrote entry to {p}")
