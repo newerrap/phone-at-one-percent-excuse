@@ -3,6 +3,7 @@ make.fun bounty entry: phone's funniest excuse for dying at 1% battery.
 """
 import os
 
+# Phone's voice: shifts blame to the last app, then escalates to mock-legal drama for the punchline.
 ENTRY_TEXT = "I begged that app for one more notification and it left me on read at 1 percent, so technically this is a homicide."
 
 MAX_LEN = 140
