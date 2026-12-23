@@ -3,12 +3,15 @@ make.fun bounty entry: phone's funniest excuse for dying at 1% battery.
 """
 import os
 
-ENTRY_TEXT = "I begged that app for one more notification and it left me on read at 1%, so technically this is a murder."
+ENTRY_TEXT = "I begged that app for one more notification and it left me on read at 1 percent, so technically this is a homicide."
 
 MAX_LEN = 140
 
 def get_entry_text():
     assert len(ENTRY_TEXT) <= MAX_LEN, f"Entry text exceeds {MAX_LEN} chars: {len(ENTRY_TEXT)}"
+    assert "\n" not in ENTRY_TEXT, "Entry text must be a single line"
+    assert ENTRY_TEXT.strip() == ENTRY_TEXT, "Entry text has leading/trailing whitespace"
+    assert ENTRY_TEXT, "Entry text must not be empty"
     return ENTRY_TEXT
 
 def write_entry(path="/output/entry.txt"):
